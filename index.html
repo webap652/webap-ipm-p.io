@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPM-P Jayapura | Portal Resmi & SIP-IPMP</title>
+
+    <!-- SEO Dasar & Indeksasi Pencarian Google -->
+    <meta name="description" content="Portal Resmi dan Sistem Informasi Pendataan Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura. Informasi kegiatan, organisasi, berita, dan layanan kader.">
+    <meta name="keywords" content="IPM-P Jayapura, Ikatan Pelajar Mahasiswa Pirime, SIP-IPMP, Mahasiswa Pirime Jayapura, Papua Pegunungan, Lanny Jaya">
+    <meta name="author" content="IPM-P Kota Studi Jayapura">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://imp-p-ksj.web.app/">
+
+    <!-- Icon Web App / Favicon Menggunakan Logo -->
+    <link rel="icon" type="image/png" href="https://imp-p-ksj.web.app/images/logo.png">
+    <link rel="shortcut icon" type="image/png" href="https://imp-p-ksj.web.app/images/logo.png">
+    <link rel="apple-touch-icon" href="https://imp-p-ksj.web.app/images/logo.png">
+    <meta name="theme-color" content="#0A2540">
+
+    <!-- Open Graph (Preview Gambar & Judul di Google, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://imp-p-ksj.web.app/">
+    <meta property="og:title" content="IPM-P Jayapura | Portal Resmi & SIP-IPMP">
+    <meta property="og:description" content="Portal Resmi dan Sistem Informasi Pendataan Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura.">
+    <meta property="og:image" content="https://imp-p-ksj.web.app/images/logo.png">
+    <meta property="og:image:alt" content="Logo Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura">
+    <meta property="og:site_name" content="IPM-P Kota Studi Jayapura">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IPM-P Jayapura | Portal Resmi & SIP-IPMP">
+    <meta name="twitter:description" content="Portal Resmi dan Sistem Informasi Pendataan Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura.">
+    <meta name="twitter:image" content="https://imp-p-ksj.web.app/images/logo.png">
+
+    <!-- Structured Data (Membantu Google Mengenali Organisasi & Logo) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura",
+      "alternateName": "IPM-P Jayapura",
+      "url": "https://imp-p-ksj.web.app/",
+      "logo": "https://imp-p-ksj.web.app/images/logo.png"
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .navy-bg { background-color: #0A2540; }
+        .gold-text { color: #D4AF37; }
+        .gold-bg { background-color: #D4AF37; }
+        .kta-gradient { background: linear-gradient(135deg, #0F172A 0%, #0A2540 55%, #1e3a8a 100%); }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        @media print {
+            body * { visibility: hidden; }
+            #ktaPrintableArea, #ktaPrintableArea * { visibility: visible; }
+            #ktaPrintableArea { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 400px; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-900">
+
+    <!-- ==================== LOADING OVERLAY ==================== -->
+    <div id="loadingOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-200 max-w-sm w-full">
+            <div class="w-5 h-5 border-2 border-[#0A2540] border-t-transparent rounded-full animate-spin shrink-0"></div>
+            <span id="loadingText" class="text-sm font-semibold text-slate-800">Memproses data...</span>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LOGIN (USERNAME & PASSWORD SINGKAT) ==================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="navy-bg p-5 text-white relative">
+                <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-300 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="flex items-center gap-3">
+                    <img src="https://imp-p-ksj.web.app/images/logo.png" onerror="this.src='https://placehold.co/80x80/0A2540/D4AF37?text=IPMP'" alt="Logo" class="w-11 h-11 rounded-xl bg-white p-1 object-contain">
+                    <div>
+                        <h3 class="font-heading font-bold text-base">Login SIP-IPMP</h3>
+                        <p class="text-xs text-[#D4AF37]">Pengurus, Admin & Korwil</p>
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Username Singkat</label>
+                    <input type="text" id="loginUsername" required autocomplete="off" placeholder="master / admin / k1 / k2 / k3 / k4" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-[#0A2540] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Password Singkat</label>
+                    <input type="password" id="loginPassword" required placeholder="Masukkan password..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0A2540] focus:outline-none">
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
+                    <p class="font-bold text-slate-800 mb-1">Akun Cepat (User / Pass):</p>
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 font-mono">
+                        <span>master / <b>roys</b></span>
+                        <span>admin / <b>ipmp</b></span>
+                        <span>ketua / <b>1111</b></span>
+                        <span>sekre / <b>2222</b></span>
+                        <span>k1 / <b>k1</b> (Abe)</span>
+                        <span>k2 / <b>k2</b> (Waena)</span>
+                        <span>k3 / <b>k3</b> (Entrop)</span>
+                        <span>k4 / <b>k4</b> (Sentani)</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full navy-bg hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                    <i data-lucide="log-in" class="w-4 h-4 text-[#D4AF37]"></i>
+                    <span>Masuk Sistem</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL UPLOAD & PUBLIKASI (SEMUA KATEGORI: GAMBAR, VIDEO, BERITA, PENGUMUMAN) ==================== -->
+    <div id="mediaModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 fade-in">
+            <div class="navy-bg px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="upload-cloud" class="w-5 h-5 text-[#D4AF37]"></i>
+                    <h3 id="mediaModalTitle" class="font-heading font-bold text-base">Upload Gambar & Video Publikasi</h3>
+                </div>
+                <button type="button" onclick="closeMediaModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form onsubmit="saveMediaPost(event)" class="p-6 space-y-4 max-h-[84vh] overflow-y-auto">
+                <input type="hidden" id="editMediaId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Kategori Publikasi *</label>
+                        <select id="mKategori" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-[#0A2540] focus:outline-none">
+                            <option value="Berita & Artikel">Berita & Artikel</option>
+                            <option value="Pengumuman">Pengumuman</option>
+                            <option value="Gambar Kegiatan">Gambar Kegiatan</option>
+                            <option value="Video Kegiatan">Video Kegiatan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Penulis / Pengunggah *</label>
+                        <input type="text" id="mPenulis" required value="Humas IPM-P" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Judul / Nama Kegiatan *</label>
+                    <input type="text" id="mJudul" required placeholder="Contoh: Dokumentasi Bakti Sosial & Ibadah Bersama IPM-P" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                </div>
+
+                <!-- Upload Gambar (Tersedia untuk SEMUA kategori) -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-700">Upload Gambar (Semua Kategori)</label>
+                    <div class="flex items-center gap-3">
+                        <img id="mFotoPreview" src="https://placehold.co/180x110/0A2540/D4AF37?text=Preview+Gambar" class="w-28 h-16 rounded-xl object-cover border border-slate-300 shrink-0 bg-white">
+                        <div class="flex-1">
+                            <input type="file" id="mFotoInput" accept="image/*" onchange="handleMediaImageUpload(this)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0A2540] file:text-white hover:file:bg-slate-800">
+                            <input type="hidden" id="mFotoUrl">
+                            <p class="text-[10px] text-slate-500 mt-1">Gambar dikompres otomatis & disimpan ke Drive/Sheet agar cepat diakses.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Video (Tersedia untuk SEMUA kategori) -->
+                <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-800">Upload Video (Semua Kategori — MP4 / WebM / MOV)</label>
+                    <input type="file" id="mVideoInput" accept="video/*" onchange="handleMediaVideoUpload(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#D4AF37] file:text-slate-950 hover:file:bg-amber-400">
+                    <input type="hidden" id="mVideoUrl">
+                    <p id="mVideoStatus" class="text-[11px] font-semibold text-slate-600">Belum ada video dipilih.</p>
+                    <div id="mVideoPreviewBox" class="hidden pt-2">
+                        <video id="mVideoPreviewPlayer" controls class="w-full max-h-48 rounded-xl bg-black"></video>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Deskripsi / Isi Berita / Pengumuman *</label>
+                    <textarea id="mIsi" rows="4" required placeholder="Tuliskan informasi, keterangan kegiatan, atau isi pengumuman..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A2540] focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+                    <button type="button" onclick="closeMediaModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold gold-bg hover:bg-amber-400 text-slate-950 shadow flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> Publikasikan Sekarang
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL / PUTAR VIDEO & BACA ARTIKEL ==================== -->
+    <div id="detailMediaModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8 fade-in">
+            <div class="bg-slate-950 p-3 flex items-center justify-between text-white">
+                <span id="detailCatBadge" class="px-3 py-1 rounded-full gold-bg text-slate-950 text-[11px] font-extrabold uppercase"></span>
+                <button type="button" onclick="closeDetailMediaModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="detailMediaContainer" class="bg-black">
+                <!-- Diisi gambar dan/atau video -->
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-3">
+                <h2 id="detailTitle" class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 leading-snug"></h2>
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-b border-slate-100 pb-3">
+                    <span class="flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i> <b id="detailAuthor"></b></span>
+                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> <span id="detailDate"></span></span>
+                </div>
+                <div id="detailContent" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH / EDIT ANGGOTA, ALUMNI, SENIOR & PENDIRI ==================== -->
+    <div id="memberModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 fade-in">
+            <div class="navy-bg px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="user-plus" class="w-5 h-5 text-[#D4AF37]"></i>
+                    <h3 id="memberModalTitle" class="font-heading font-bold text-base">Input Data & Foto Profil</h3>
+                </div>
+                <button type="button" onclick="closeMemberModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form id="memberForm" onsubmit="saveMember(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="editMemberId">
+
+                <div class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <img id="fFotoPreview" src="https://placehold.co/100x100/0A2540/D4AF37?text=FOTO" class="w-16 h-16 rounded-full object-cover border-2 border-[#D4AF37] shrink-0">
+                    <div class="flex-1">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Upload Foto Profil</label>
+                        <input type="file" id="fFotoInput" accept="image/*" onchange="handleProfileImageUpload(this, 'fFotoPreview', 'fFotoBase64')" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0A2540] file:text-white hover:file:bg-slate-800">
+                        <input type="hidden" id="fFotoBase64">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap *</label>
+                        <input type="text" id="fNama" required placeholder="Contoh: Yohanis Wanimbo" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Kategori *</label>
+                        <select id="fKategori" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-[#0A2540] focus:outline-none">
+                            <option value="Anggota Aktif">Anggota Aktif</option>
+                            <option value="Alumni">Alumni IPM-P</option>
+                            <option value="Senior / Intelektual">Senior / Intelektual</option>
+                            <option value="Pendiri">Pendiri Organisasi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Wilayah Korwil *</label>
+                        <select id="fKorwil" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none disabled:bg-slate-100">
+                            <option value="Korwil 1: Abe - Kotaraja">Korwil 1: Abe - Kotaraja</option>
+                            <option value="Korwil 2: Expo - Waena">Korwil 2: Expo - Waena</option>
+                            <option value="Korwil 3: Entrop">Korwil 3: Entrop</option>
+                            <option value="Korwil 4: Sentani">Korwil 4: Sentani</option>
+                            <option value="Korwil 5: Cadangan / Pemekaran">Korwil 5: Cadangan</option>
+                        </select>
+                        <p id="korwilLockNote" class="text-[11px] text-amber-600 font-medium mt-1 hidden">Terkunci sesuai wilayah Korwil.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Jenjang / Profesi *</label>
+                        <input type="text" id="fJenjang" required placeholder="Mahasiswa S1 / ASN / Wiraswasta" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Kampus / Instansi *</label>
+                        <input type="text" id="fInstansi" required placeholder="UNCEN / USTJ / Uningrat..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Jurusan / Bidang *</label>
+                        <input type="text" id="fJurusan" required placeholder="Informatika / Hukum..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Tahun Angkatan / Lulus *</label>
+                        <input type="number" id="fAngkatan" required placeholder="2024" min="1980" max="2035" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">No. WhatsApp</label>
+                        <input type="text" id="fWa" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Alamat Domisili / Asrama</label>
+                    <input type="text" id="fAlamat" placeholder="Contoh: Perumnas 3 Waena, Jayapura" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0A2540] focus:outline-none">
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeMemberModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold navy-bg hover:bg-slate-800 text-white shadow flex items-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4 text-[#D4AF37]"></i> Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EDIT VISI-MISI & STRUKTUR PENGURUS (DENGAN FOTO) ==================== -->
+    <div id="orgProfileModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 fade-in">
+            <div class="navy-bg px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="landmark" class="w-5 h-5 text-[#D4AF37]"></i>
+                    <h3 class="font-heading font-bold text-base">Kelola Visi-Misi & Foto Struktur Pengurus</h3>
+                </div>
+                <button type="button" onclick="closeOrgModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form onsubmit="saveOrgProfile(event)" class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Periode Kepengurusan</label>
+                    <input type="text" id="orgPeriode" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:border-[#0A2540] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Visi Organisasi</label>
+                    <textarea id="orgVisi" rows="2" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A2540] focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Misi Organisasi (Pisahkan dengan Enter)</label>
+                    <textarea id="orgMisi" rows="4" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0A2540] focus:outline-none"></textarea>
+                </div>
+
+                <div class="border-t border-slate-200 pt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="block text-xs font-bold uppercase text-slate-700">Struktur Pengurus & Foto Profil</label>
+                        <button type="button" onclick="addStructureRow()" class="text-xs font-bold bg-slate-100 text-[#0A2540] hover:bg-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Pengurus
+                        </button>
+                    </div>
+                    <div id="structureFormList" class="space-y-3"></div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeOrgModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold gold-bg hover:bg-amber-400 text-slate-950 shadow flex items-center gap-2">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i> Publikasikan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KTA DIGITAL ==================== -->
+    <div id="ktaModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden fade-in">
+            <div class="px-5 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase text-slate-700 flex items-center gap-1.5">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-[#0A2540]"></i> KTA Digital Resmi
+                </span>
+                <button type="button" onclick="closeKtaModal()" class="text-slate-500 hover:text-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6">
+                <div id="ktaPrintableArea" class="kta-gradient rounded-2xl p-5 text-white shadow-xl relative overflow-hidden border border-[#D4AF37]/40">
+                    <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+                        <img src="https://imp-p-ksj.web.app/images/logo.png" onerror="this.src='https://placehold.co/80x80/0A2540/D4AF37?text=IPMP'" class="w-10 h-10 rounded-xl bg-white p-1 object-contain">
+                        <div>
+                            <p class="text-[9px] uppercase tracking-widest text-[#D4AF37] font-bold">Kartu Tanda Anggota</p>
+                            <h4 class="font-heading font-extrabold text-xs leading-tight">IKATAN PELAJAR MAHASISWA PIRIME</h4>
+                            <p class="text-[10px] text-slate-300">Kota Studi Jayapura - Papua</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex items-center gap-3.5">
+                        <img id="ktaFoto" src="" class="w-16 h-20 rounded-xl object-cover border-2 border-[#D4AF37] bg-slate-800 shrink-0">
+                        <div class="flex-1 min-w-0 space-y-1">
+                            <p id="ktaNama" class="font-heading font-bold text-sm leading-tight truncate">-</p>
+                            <p id="ktaId" class="text-[11px] font-mono text-[#D4AF37]">-</p>
+                            <p id="ktaKategori" class="text-[10px] inline-block px-2 py-0.5 rounded bg-white/15 font-semibold">-</p>
+                            <p id="ktaKorwil" class="text-[10px] text-slate-200 truncate">-</p>
+                            <p id="ktaInstansi" class="text-[10px] text-slate-300 truncate">-</p>
+                        </div>
+                        <div class="bg-white p-1.5 rounded-lg shrink-0">
+                            <div id="qrcodeContainer"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 border-t border-white/15 flex justify-between text-[10px] text-slate-300">
+                        <span>Tahun: <b id="ktaAngkatan" class="text-white">-</b></span>
+                        <span class="text-[#D4AF37] font-semibold">Satu Hati Membangun Pirime</span>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex gap-3">
+                    <button type="button" onclick="window.print()" class="flex-1 navy-bg hover:bg-slate-800 text-white text-sm font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+                    </button>
+                    <button type="button" onclick="closeKtaModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== NAVBAR UTAMA ==================== -->
+    <header class="navy-bg text-white sticky top-0 z-30 shadow-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div onclick="switchTab('beranda')" class="flex items-center gap-3 cursor-pointer shrink-0">
+                <img src="https://imp-p-ksj.web.app/images/logo.png" onerror="this.src='https://placehold.co/80x80/0A2540/D4AF37?text=IPMP'" class="w-10 h-10 rounded-xl bg-white p-1 object-contain shadow">
+                <div>
+                    <h1 class="font-heading font-extrabold text-sm sm:text-base tracking-tight leading-none">IPM-P JAYAPURA</h1>
+                    <p class="text-[10px] text-[#D4AF37] font-semibold mt-0.5">Portal Resmi & SIP-IPMP</p>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-1">
+                <button type="button" onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#D4AF37] text-slate-950 transition">Beranda</button>
+                <button type="button" onclick="switchTab('publikasi')" id="nav-publikasi" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition">Berita, Gambar & Video</button>
+                <button type="button" onclick="switchTab('profil')" id="nav-profil" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition">Visi-Misi & Pengurus</button>
+                <button type="button" onclick="switchTab('anggota')" id="nav-anggota" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition">Anggota & Alumni</button>
+                <button type="button" onclick="switchTab('pendiri')" id="nav-pendiri" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition">Pendiri</button>
+                <button type="button" onclick="switchTab('statistik')" id="nav-statistik" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition">Statistik</button>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <span id="roleStatusBadge" class="hidden md:inline-block px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-amber-300 border border-white/10">Mode Publik</span>
+                <button type="button" id="authActionBtn" onclick="openLoginModal()" class="px-3.5 py-2 rounded-xl gold-bg hover:bg-amber-400 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i> <span>Login</span>
+                </button>
+                <button type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden bg-[#0F172A] border-t border-white/10 px-4 py-3 space-y-1">
+            <button type="button" onclick="switchTab('beranda'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">Beranda Portal</button>
+            <button type="button" onclick="switchTab('publikasi'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">Berita, Gambar & Video</button>
+            <button type="button" onclick="switchTab('profil'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">Visi-Misi & Pengurus</button>
+            <button type="button" onclick="switchTab('anggota'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">Anggota & Alumni</button>
+            <button type="button" onclick="switchTab('pendiri'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">Pendiri</button>
+            <button type="button" onclick="switchTab('statistik'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">Statistik</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-h-[calc(100vh-140px)]">
+
+        <!-- ==================== TAB 1: BERANDA ==================== -->
+        <section id="tab-beranda" class="space-y-8 fade-in">
+            <div class="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0A2540] to-blue-950 text-white p-7 sm:p-12 shadow-xl relative overflow-hidden border border-[#D4AF37]/20">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Portal Resmi Kota Studi Jayapura
+                        </span>
+                        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl leading-tight">
+                            Ikatan Pelajar Mahasiswa Pirime <span class="text-[#D4AF37]">(IPM-P)</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Portal resmi berita, pengumuman, dokumentasi gambar & video kegiatan, serta database anggota aktif, alumni, senior, dan pendiri IPM-P di Kota Studi Jayapura.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button type="button" onclick="switchTab('publikasi')" class="px-5 py-2.5 rounded-xl gold-bg hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                                <i data-lucide="film" class="w-4 h-4"></i> Lihat Berita, Gambar & Video
+                            </button>
+                            <button type="button" onclick="switchTab('anggota')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition flex items-center gap-2">
+                                <i data-lucide="users" class="w-4 h-4"></i> Database & KTA
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/15 text-center shadow-2xl w-full max-w-xs">
+                            <img src="https://imp-p-ksj.web.app/images/logo.png" onerror="this.src='https://placehold.co/140x140/0A2540/D4AF37?text=IPMP'" class="w-24 h-24 mx-auto rounded-2xl bg-white p-2 object-contain shadow-lg">
+                            <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
+                                <div>
+                                    <p id="heroStatAktif" class="font-heading font-extrabold text-2xl text-[#D4AF37]">0</p>
+                                    <p class="text-[11px] text-slate-300">Anggota Aktif</p>
+                                </div>
+                                <div>
+                                    <p id="heroStatAlumni" class="font-heading font-extrabold text-2xl text-white">0</p>
+                                    <p class="text-[11px] text-slate-300">Alumni & Senior</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Publikasi Terbaru di Beranda -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-xl text-slate-900">Publikasi Terbaru (Berita, Pengumuman & Media)</h3>
+                        <p class="text-xs text-slate-500">Update gambar, video kegiatan, berita artikel, dan pengumuman resmi</p>
+                    </div>
+                    <button type="button" onclick="switchTab('publikasi')" class="text-xs font-bold text-[#0A2540] hover:underline flex items-center gap-1">
+                        Semua Konten <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                <div id="homeMediaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- Cuplikan Visi & BPH -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 navy-bg text-white p-6 sm:p-7 rounded-3xl shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] text-[11px] font-bold uppercase">Visi Organisasi</span>
+                        <p id="homeVisiPreview" class="text-base sm:text-lg font-medium text-slate-100 leading-relaxed mt-4 italic">-</p>
+                    </div>
+                    <button type="button" onclick="switchTab('profil')" class="mt-6 self-start text-xs font-bold text-[#D4AF37] hover:underline flex items-center gap-1">
+                        Lihat Misi & Struktur Lengkap <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-heading font-bold text-lg text-slate-900">Badan Pengurus Harian (BPH)</h3>
+                        <button type="button" onclick="switchTab('profil')" class="text-xs font-bold text-[#0A2540] hover:underline">Lihat Semua →</button>
+                    </div>
+                    <div id="homeBphPreview" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: BERITA, GAMBAR KEGIATAN, VIDEO KEGIATAN & PENGUMUMAN ==================== -->
+        <section id="tab-publikasi" class="hidden space-y-6 fade-in">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-heading font-extrabold text-xl text-slate-900">Berita Artikel, Pengumuman, Gambar & Video Kegiatan</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Filter berdasarkan kategori atau upload gambar & video baru</p>
+                </div>
+                <button type="button" id="btnAddMedia" onclick="openAddMediaModal()" class="hidden px-4 py-2.5 rounded-xl navy-bg hover:bg-slate-800 text-white text-xs font-bold shadow flex items-center gap-2 self-start md:self-auto">
+                    <i data-lucide="upload-cloud" class="w-4 h-4 text-[#D4AF37]"></i> Upload Gambar / Video / Post
+                </button>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setMediaFilter('ALL')" id="mFilter-ALL" class="m-filter-btn px-4 py-2 rounded-xl text-xs font-bold navy-bg text-white transition">Semua</button>
+                <button type="button" onclick="setMediaFilter('Gambar Kegiatan')" id="mFilter-Gambar Kegiatan" class="m-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Gambar Kegiatan</button>
+                <button type="button" onclick="setMediaFilter('Video Kegiatan')" id="mFilter-Video Kegiatan" class="m-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Video Kegiatan</button>
+                <button type="button" onclick="setMediaFilter('Berita & Artikel')" id="mFilter-Berita & Artikel" class="m-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Berita & Artikel</button>
+                <button type="button" onclick="setMediaFilter('Pengumuman')" id="mFilter-Pengumuman" class="m-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Pengumuman</button>
+            </div>
+
+            <div id="fullMediaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== TAB 3: VISI-MISI & STRUKTUR PENGURUS ==================== -->
+        <section id="tab-profil" class="hidden space-y-6 fade-in">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                        <span id="displayOrgPeriode" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase">Periode 2025 - 2027</span>
+                        <h3 class="font-heading font-extrabold text-2xl text-slate-900 mt-2">Visi, Misi & Struktur Kepengurusan</h3>
+                    </div>
+                    <button type="button" id="btnEditOrgTab" onclick="openOrgModal()" class="hidden px-4 py-2.5 rounded-xl gold-bg hover:bg-amber-400 text-slate-950 text-xs font-bold shadow flex items-center gap-2 self-start">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i> Edit Visi & Foto Pengurus
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <div class="p-6 rounded-2xl navy-bg text-white shadow-md">
+                        <h4 class="font-heading font-bold text-base text-[#D4AF37] mb-2">VISI ORGANISASI</h4>
+                        <p id="displayOrgVisi" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-heading font-bold text-base text-slate-900 mb-3">MISI ORGANISASI</h4>
+                        <ul id="displayOrgMisi" class="space-y-2 text-sm text-slate-700"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                <h4 class="font-heading font-bold text-lg text-slate-900 mb-5">Struktur Kepengurusan IPM-P Jayapura</h4>
+                <div id="displayOrgStructure" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: DATABASE ANGGOTA & ALUMNI ==================== -->
+        <section id="tab-anggota" class="hidden space-y-5 fade-in">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                        <input type="text" id="searchInput" onkeyup="renderMembersTable()" placeholder="Cari nama, kampus, jurusan, atau ID anggota..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0A2540] focus:outline-none">
+                    </div>
+                    <select id="filterKorwil" onchange="renderMembersTable()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-[#0A2540] focus:outline-none">
+                        <option value="ALL">Semua Korwil</option>
+                        <option value="Korwil 1: Abe - Kotaraja">Korwil 1: Abe - Kotaraja</option>
+                        <option value="Korwil 2: Expo - Waena">Korwil 2: Expo - Waena</option>
+                        <option value="Korwil 3: Entrop">Korwil 3: Entrop</option>
+                        <option value="Korwil 4: Sentani">Korwil 4: Sentani</option>
+                        <option value="Korwil 5: Cadangan / Pemekaran">Korwil 5: Cadangan</option>
+                    </select>
+                    <select id="filterKategori" onchange="renderMembersTable()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-[#0A2540] focus:outline-none">
+                        <option value="ALL">Semua Kategori</option>
+                        <option value="Anggota Aktif">Anggota Aktif</option>
+                        <option value="Alumni">Alumni</option>
+                        <option value="Senior / Intelektual">Senior / Intelektual</option>
+                        <option value="Pendiri">Pendiri</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                    <span id="roleNoticeText" class="text-slate-700 font-medium">Mode Publik: Login sebagai Ketua Korwil / Admin untuk input data & foto profil.</span>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="exportToCSV()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
+                        </button>
+                        <button type="button" id="btnAddMember" onclick="openAddMemberModal()" class="hidden px-3 py-1.5 rounded-lg navy-bg text-white font-bold flex items-center gap-1">
+                            <i data-lucide="user-plus" class="w-3.5 h-3.5 text-[#D4AF37]"></i> Input Data & Foto
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                                <th class="py-3.5 px-4">Profil & Nama</th>
+                                <th class="py-3.5 px-4">Kategori</th>
+                                <th class="py-3.5 px-4">Wilayah Korwil</th>
+                                <th class="py-3.5 px-4">Kampus / Instansi</th>
+                                <th class="py-3.5 px-4">Tahun</th>
+                                <th class="py-3.5 px-4 text-right">Aksi & KTA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: PENDIRI ==================== -->
+        <section id="tab-pendiri" class="hidden space-y-6 fade-in">
+            <div class="navy-bg text-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                <span class="px-3 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] text-xs font-bold uppercase">Sejarah & Hall of Fame</span>
+                <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-2">Para Pendiri & Perintis IPM-P Jayapura</h3>
+                <p class="text-slate-300 text-sm mt-2 max-w-2xl">Menghormati jasa para perintis yang meletakkan dasar persatuan pelajar dan mahasiswa asal Pirime di Kota Studi Jayapura.</p>
+            </div>
+            <div id="pendiriGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ==================== TAB 6: STATISTIK ==================== -->
+        <section id="tab-statistik" class="hidden space-y-6 fade-in">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Anggota Aktif</p>
+                    <h4 id="statAktif" class="font-heading font-extrabold text-3xl text-[#0A2540] mt-1">0</h4>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Alumni</p>
+                    <h4 id="statAlumni" class="font-heading font-extrabold text-3xl text-amber-600 mt-1">0</h4>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Senior / Intelektual</p>
+                    <h4 id="statSenior" class="font-heading font-extrabold text-3xl text-indigo-600 mt-1">0</h4>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Pendiri</p>
+                    <h4 id="statPendiri" class="font-heading font-extrabold text-3xl text-rose-600 mt-1">0</h4>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h4 class="font-heading font-bold text-slate-900 text-base mb-4">Sebaran Anggota & Alumni per Korwil</h4>
+                    <div class="h-64"><canvas id="korwilChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h4 class="font-heading font-bold text-slate-900 text-base mb-3">Rekap per Wilayah</h4>
+                    <div id="korwilSummaryList" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="navy-bg text-slate-300 border-t border-white/10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <p>© 2026 <strong class="text-white">IPM-P Kota Studi Jayapura</strong> — Portal Resmi & SIP-IPMP.</p>
+            <p class="text-slate-400">System Architect: <strong class="text-[#D4AF37]">Roys Wanimbo</strong></p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzMyfKLSn_Omgif2KI8Y50Ave2T_gpcAmmBq9kad92C8qyDKSCL8FbVwhe-50jSfqBW/exec";
+        const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+        const USERS = {
+            master: { roleKey: 'master', name: 'Roys Wanimbo', badge: 'Admin Master', pass: 'roys', canInput: true, canEditAll: true, canEditOrg: true, canManageMedia: true, korwil: 'ALL' },
+            admin:  { roleKey: 'admin',  name: 'Admin IPM-P',  badge: 'Admin Pusat',  pass: 'ipmp', canInput: true, canEditAll: true, canEditOrg: true, canManageMedia: true, korwil: 'ALL' },
+            ketua:  { roleKey: 'ketua',  name: 'Ketua Ikatan', badge: 'Pantau Pusat', pass: '1111', canInput: false, canEditAll: false, canEditOrg: false, canManageMedia: false, korwil: null },
+            sekre:  { roleKey: 'sekre',  name: 'Sekretaris',   badge: 'Pantau Pusat', pass: '2222', canInput: false, canEditAll: false, canEditOrg: false, canManageMedia: false, korwil: null },
+            k1:     { roleKey: 'k1',     name: 'Korwil 1',     badge: 'Abe - Kotaraja', pass: 'k1', canInput: true, canEditAll: false, canEditOrg: false, canManageMedia: false, korwil: 'Korwil 1: Abe - Kotaraja' },
+            k2:     { roleKey: 'k2',     name: 'Korwil 2',     badge: 'Expo - Waena',   pass: 'k2', canInput: true, canEditAll: false, canEditOrg: false, canManageMedia: false, korwil: 'Korwil 2: Expo - Waena' },
+            k3:     { roleKey: 'k3',     name: 'Korwil 3',     badge: 'Entrop',         pass: 'k3', canInput: true, canEditAll: false, canEditOrg: false, canManageMedia: false, korwil: 'Korwil 3: Entrop' },
+            k4:     { roleKey: 'k4',     name: 'Korwil 4',     badge: 'Sentani',        pass: 'k4', canInput: true, canEditAll: false, canEditOrg: false, canManageMedia: false, korwil: 'Korwil 4: Sentani' }
+        };
+
+        const DEFAULT_MEMBERS = [
+            { id: "IPMP-2025-001", nama: "Roys Wanimbo", kategori: "Senior / Intelektual", korwil: "Korwil 2: Expo - Waena", jenjang: "System Architect", instansi: "Uningrat Papua", jurusan: "Informatika", angkatan: 2022, wa: "081248001122", alamat: "Perumnas 3 Waena", foto: "" }
+        ];
+
+        const DEFAULT_MEDIA = [
+            {
+                id: "MEDIA-001",
+                kategori: "Berita & Artikel",
+                judul: "Peluncuran Portal Resmi & Sistem Informasi IPM-P Kota Studi Jayapura",
+                penulis: "Roys Wanimbo",
+                tanggal: "2026-12-17",
+                gambar: "https://placehold.co/800x450/0A2540/D4AF37?text=IPM-P+Kota+Studi+Jayapura",
+                videoUrl: "",
+                isi: "Portal resmi Ikatan Pelajar Mahasiswa Pirime (IPM-P) Jayapura kini mendukung publikasi berita, artikel, pengumuman, gambar kegiatan, dan video kegiatan dalam satu sistem terpadu."
+            }
+        ];
+
+        const DEFAULT_ORG = {
+            periode: "Periode Kepengurusan 2025 - 2027",
+            visi: "Mewujudkan Pelajar dan Mahasiswa Pirime di Kota Studi Jayapura yang Cerdas, Berintegritas, serta Bersatu Membangun Daerah.",
+            misi: [
+                "Menghimpun dan mempererat persaudaraan pelajar dan mahasiswa Pirime di 4 wilayah Korwil Jayapura.",
+                "Meningkatkan kapasitas akademik, kepemimpinan, dan literasi digital kader IPM-P.",
+                "Membangun database keanggotaan yang akurat dari pendiri, senior, alumni, hingga anggota aktif."
+            ],
+            struktur: [
+                { jabatan: "Ketua Umum", nama: "Ketua Terpilih IPM-P", korwil: "Pengurus Pusat", foto: "" },
+                { jabatan: "Sekretaris Umum", nama: "Sekretaris IPM-P", korwil: "Pengurus Pusat", foto: "" },
+                { jabatan: "Admin Master & IT", nama: "Roys Wanimbo", korwil: "System Developer", foto: "" }
+            ]
+        };
+
+        let membersData = [];
+        let mediaPostsData = [];
+        let orgProfileData = {};
+        let currentUser = null;
+        let activeMediaFilter = "ALL";
+        let korwilChartInstance = null;
+
+        // ==================== BRIDGE KE CODE.GS ====================
+        async function callBackend(action, data = {}) {
+            if (isGAS) {
+                return new Promise((resolve, reject) => {
+                    const r = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+                    if (action === "getInitialData") r.getInitialData();
+                    else if (action === "saveMemberToSheet") r.saveMemberToSheet(data.payload, data.roleKey);
+                    else if (action === "deleteMemberFromSheet") r.deleteMemberFromSheet(data.memberId, data.roleKey);
+                    else if (action === "saveOrgProfileToSheet") r.saveOrgProfileToSheet(data.profileObj, data.roleKey);
+                    else if (action === "saveMediaPostToSheet") r.saveMediaPostToSheet(data.payload, data.roleKey);
+                    else if (action === "deleteMediaPostFromSheet") r.deleteMediaPostFromSheet(data.postId, data.roleKey);
+                    else if (action === "uploadFileToDrive") r.uploadFileToDrive(data.fileName, data.mimeType, data.base64Data);
+                });
+            } else {
+                if (action === "getInitialData") {
+                    const res = await fetch(`${GAS_WEB_APP_URL}?action=getInitialData`);
+                    return await res.json();
+                } else {
+                    const res = await fetch(GAS_WEB_APP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action, ...data })
+                    });
+                    return await res.json();
+                }
+            }
+        }
+
+        // ==================== KOMPRESI & UPLOAD GAMBAR / VIDEO ====================
+        function compressImageToBase64(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleProfileImageUpload(input, previewId, hiddenId) {
+            const file = input.files[0];
+            if (!file) return;
+            const base64 = await compressImageToBase64(file, 320, 0.72);
+            document.getElementById(previewId).src = base64;
+            document.getElementById(hiddenId).value = base64;
+        }
+
+      async function handleStructPhotoUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const row = input.closest('.struct-row');
+            const base64 = await compressImageToBase64(file, 320, 0.72);
+            row.querySelector('.struct-preview').src = base64;
+
+            showLoading("Mengupload foto pengurus...");
+            try {
+                const res = await callBackend("uploadFileToDrive", {
+                    fileName: file.name,
+                    mimeType: "image/jpeg",
+                    base64Data: base64
+                });
+                hideLoading();
+                const finalFoto = (res && res.success && res.imageUrl) ? res.imageUrl : base64;
+                row.querySelector('.struct-foto').value = finalFoto;
+                row.querySelector('.struct-preview').src = finalFoto;
+                if (res && res.success && res.imageUrl) {
+                    showToast("Foto pengurus terupload ke Google Drive.", "success");
+                }
+            } catch (err) {
+                hideLoading();
+                row.querySelector('.struct-foto').value = base64;
+            }
+        }
+
+        async function saveOrgProfile(e) {
+            e.preventDefault();
+            const struktur = [];
+            document.querySelectorAll('.struct-row').forEach(r => {
+                struktur.push({
+                    jabatan: r.querySelector('.struct-jabatan').value.trim(),
+                    nama: r.querySelector('.struct-nama').value.trim(),
+                    korwil: r.querySelector('.struct-korwil').value.trim(),
+                    foto: r.querySelector('.struct-foto').value
+                });
+            });
+            const profileObj = {
+                periode: document.getElementById('orgPeriode').value.trim(),
+                visi: document.getElementById('orgVisi').value.trim(),
+                misi: document.getElementById('orgMisi').value.split("\n").map(s => s.trim()).filter(Boolean),
+                struktur
+            };
+
+            showLoading("Menyimpan Visi-Misi & Struktur...");
+            try {
+                const res = await callBackend("saveOrgProfileToSheet", {
+                    profileObj,
+                    roleKey: currentUser ? currentUser.roleKey : null
+                });
+                hideLoading();
+                if (res && res.success) {
+                    orgProfileData = res.orgProfile || profileObj;
+                    closeOrgModal();
+                    refreshAllViews();
+                    showToast("Visi-Misi & Foto Struktur diperbarui!", "success");
+                } else {
+                    showToast((res && res.message) || "Gagal menyimpan ke Sheet.", "error");
+                }
+            } catch (err) {
+                hideLoading();
+                showToast("Gagal terhubung ke server: " + err.message, "error");
+            }
+        
+            const file = input.files[0];
+            if (!file) return;
+            const row = input.closest('.struct-row');
+            const base64 = await compressImageToBase64(file, 240, 0.7);
+            row.querySelector('.struct-preview').src = base64;
+            row.querySelector('.struct-foto').value = base64;
+        }
+
+        async function handleMediaImageUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const compressed = await compressImageToBase64(file, 900, 0.75);
+            document.getElementById('mFotoPreview').src = compressed;
+
+            showLoading("Mengupload gambar ke Google Drive...");
+            try {
+                const res = await callBackend("uploadFileToDrive", {
+                    fileName: file.name,
+                    mimeType: "image/jpeg",
+                    base64Data: compressed
+                });
+                hideLoading();
+                if (res && res.success && res.imageUrl) {
+                    document.getElementById('mFotoUrl').value = res.imageUrl;
+                    showToast("Gambar berhasil diupload ke Google Drive!", "success");
+                } else {
+                    document.getElementById('mFotoUrl').value = compressed;
+                }
+            } catch (err) {
+                hideLoading();
+                document.getElementById('mFotoUrl').value = compressed;
+            }
+        }
+
+        function handleMediaVideoUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            // Tampilkan preview lokal langsung
+            const localBlobUrl = URL.createObjectURL(file);
+            const player = document.getElementById('mVideoPreviewPlayer');
+            player.src = localBlobUrl;
+            document.getElementById('mVideoPreviewBox').classList.remove('hidden');
+
+            // Batas aman ukuran base64 ke GAS (~25 MB)
+            if (file.size > 25 * 1024 * 1024) {
+                document.getElementById('mVideoStatus').textContent = "Ukuran video > 25MB. Gunakan video berdurasi pendek/kompres agar upload ke Drive lancar.";
+                document.getElementById('mVideoStatus').className = "text-[11px] font-semibold text-rose-600";
+                return;
+            }
+
+            document.getElementById('mVideoStatus').textContent = "Mengupload video ke Google Drive...";
+            document.getElementById('mVideoStatus').className = "text-[11px] font-semibold text-amber-700";
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const res = await callBackend("uploadFileToDrive", {
+                        fileName: file.name,
+                        mimeType: file.type || "video/mp4",
+                        base64Data: e.target.result
+                    });
+                    if (res && res.success && res.previewUrl) {
+                        document.getElementById('mVideoUrl').value = res.previewUrl;
+                        document.getElementById('mVideoStatus').textContent = "Video siap dipublikasikan (tersimpan di Google Drive).";
+                        document.getElementById('mVideoStatus').className = "text-[11px] font-semibold text-emerald-700";
+                        showToast("Video berhasil diupload ke Google Drive!", "success");
+                    } else {
+                        document.getElementById('mVideoUrl').value = e.target.result;
+                        document.getElementById('mVideoStatus').textContent = "Video siap dipublikasikan.";
+                    }
+                } catch (err) {
+                    document.getElementById('mVideoUrl').value = e.target.result;
+                    document.getElementById('mVideoStatus').textContent = "Video tersimpan di sesi lokal.";
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================== INIT ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadInitialData();
+            updateUIByRole();
+            lucide.createIcons();
+        });
+
+       async function loadInitialData() {
+            showLoading("Memuat portal IPM-P...");
+            try {
+                let res;
+                if (!isGAS) {
+                    const url = `${GAS_WEB_APP_URL}?action=getInitialData&_t=${Date.now()}`;
+                    const resp = await fetch(url, { cache: "no-store" });
+                    res = await resp.json();
+                } else {
+                    res = await callBackend("getInitialData");
+                }
+
+                membersData = (res && res.members && res.members.length) ? res.members : DEFAULT_MEMBERS;
+                mediaPostsData = (res && res.mediaPosts && res.mediaPosts.length) ? res.mediaPosts : DEFAULT_MEDIA;
+                orgProfileData = (res && res.orgProfile) ? res.orgProfile : JSON.parse(JSON.stringify(DEFAULT_ORG));
+            } catch (err) {
+                membersData = [...DEFAULT_MEMBERS];
+                mediaPostsData = [...DEFAULT_MEDIA];
+                orgProfileData = JSON.parse(JSON.stringify(DEFAULT_ORG));
+                showToast("Mode offline aktif — data lokal dimuat.", "info");
+            }
+            hideLoading();
+            refreshAllViews();
+        
+            showLoading("Memuat portal IPM-P...");
+            try {
+                const res = await callBackend("getInitialData");
+                membersData = (res && res.members && res.members.length) ? res.members : DEFAULT_MEMBERS;
+                mediaPostsData = (res && res.mediaPosts && res.mediaPosts.length) ? res.mediaPosts : DEFAULT_MEDIA;
+                orgProfileData = (res && res.orgProfile) ? res.orgProfile : DEFAULT_ORG;
+            } catch (err) {
+                membersData = [...DEFAULT_MEMBERS];
+                mediaPostsData = [...DEFAULT_MEDIA];
+                orgProfileData = JSON.parse(JSON.stringify(DEFAULT_ORG));
+                showToast("Mode offline aktif — data lokal dimuat.", "info");
+            }
+            hideLoading();
+            refreshAllViews();
+        }
+
+        function refreshAllViews() {
+            updateStats();
+            renderMediaViews();
+            renderOrgProfileViews();
+            renderMembersTable();
+            renderPendiriCards();
+            renderKorwilSummaryList();
+            renderKorwilChart();
+            lucide.createIcons();
+        }
+
+        // ==================== NAVIGASI ====================
+        function switchTab(tab) {
+            ['beranda', 'publikasi', 'profil', 'anggota', 'pendiri', 'statistik'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${t}`);
+                if (btn) btn.className = "nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition";
+            });
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            const active = document.getElementById(`nav-${tab}`);
+            if (active) active.className = "nav-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#D4AF37] text-slate-950 transition";
+            if (tab === 'statistik') renderKorwilChart();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+
+        // ==================== LOGIN & RBAC ====================
+        function openLoginModal() { document.getElementById('loginModal').classList.remove('hidden'); }
+        function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const p = document.getElementById('loginPassword').value.trim();
+            const found = USERS[u];
+            if (found && found.pass === p) {
+                currentUser = found;
+                closeLoginModal();
+                updateUIByRole();
+                refreshAllViews();
+                showToast(`Selamat datang, ${found.name}!`, 'success');
+            } else {
+                showToast('Username atau Password salah!', 'error');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            updateUIByRole();
+            refreshAllViews();
+            showToast('Keluar ke Mode Publik.', 'info');
+        }
+
+        function updateUIByRole() {
+            const authBtn = document.getElementById('authActionBtn');
+            const badge = document.getElementById('roleStatusBadge');
+            const btnAddMember = document.getElementById('btnAddMember');
+            const btnEditOrgTab = document.getElementById('btnEditOrgTab');
+            const btnAddMedia = document.getElementById('btnAddMedia');
+            const notice = document.getElementById('roleNoticeText');
+
+            if (!currentUser) {
+                badge.textContent = "Mode Publik";
+                authBtn.innerHTML = `<i data-lucide="key-round" class="w-3.5 h-3.5"></i> <span>Login</span>`;
+                authBtn.onclick = openLoginModal;
+                authBtn.className = "px-3.5 py-2 rounded-xl gold-bg hover:bg-amber-400 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5";
+                btnAddMember.classList.add('hidden');
+                btnEditOrgTab.classList.add('hidden');
+                btnAddMedia.classList.add('hidden');
+                notice.textContent = "Mode Publik: Login sebagai Ketua Korwil / Admin untuk input data & foto.";
+            } else {
+                badge.textContent = `${currentUser.name} (${currentUser.badge})`;
+                authBtn.innerHTML = `<i data-lucide="log-out" class="w-3.5 h-3.5"></i> <span>Keluar</span>`;
+                authBtn.onclick = handleLogout;
+                authBtn.className = "px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow transition flex items-center gap-1.5";
+
+                btnAddMember.classList.toggle('hidden', !currentUser.canInput);
+                btnEditOrgTab.classList.toggle('hidden', !currentUser.canEditOrg);
+                btnAddMedia.classList.toggle('hidden', !currentUser.canManageMedia);
+                notice.innerHTML = `Aktif sebagai <strong>${currentUser.name}</strong> — ${currentUser.badge}`;
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== PUBLIKASI (GAMBAR, VIDEO, BERITA ARTIKEL, PENGUMUMAN) ====================
+        function setMediaFilter(cat) {
+            activeMediaFilter = cat;
+            document.querySelectorAll('.m-filter-btn').forEach(btn => {
+                btn.className = "m-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
+            });
+            const activeBtn = document.getElementById(`mFilter-${cat}`);
+            if (activeBtn) activeBtn.className = "m-filter-btn px-4 py-2 rounded-xl text-xs font-bold navy-bg text-white transition";
+            renderMediaViews();
+        }
+
+        function renderMediaViews() {
+            const cardHTML = (item, allowDelete) => {
+                const hasVideo = item.videoUrl && item.videoUrl.trim() !== "";
+                const thumb = item.gambar || (hasVideo
+                    ? "https://placehold.co/800x450/0F172A/D4AF37?text=VIDEO+KEGIATAN+IPM-P"
+                    : "https://placehold.co/800x450/0A2540/D4AF37?text=IPM-P+JAYAPURA");
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="relative h-44 bg-slate-900 cursor-pointer" onclick="openDetailMediaModal('${item.id}')">
+                            <img src="${thumb}" alt="${item.judul}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full gold-bg text-slate-950 text-[10px] font-extrabold uppercase">${item.kategori}</span>
+                            ${hasVideo ? `
+                                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 text-white text-[10px] font-bold flex items-center gap-1">
+                                    <i data-lucide="play-circle" class="w-3.5 h-3.5 text-[#D4AF37]"></i> Ada Video
+                                </span>
+                            ` : ''}
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] text-slate-400 mb-1">${item.tanggal} • ${item.penulis}</p>
+                                <h4 onclick="openDetailMediaModal('${item.id}')" class="font-heading font-bold text-sm sm:text-base text-slate-900 line-clamp-2 cursor-pointer hover:text-[#0A2540]">${item.judul}</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${item.isi}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <button type="button" onclick="openDetailMediaModal('${item.id}')" class="text-xs font-bold text-[#0A2540] hover:underline">
+                                    ${hasVideo ? 'Putar & Baca →' : 'Buka Detail →'}
+                                </button>
+                                ${allowDelete && currentUser && currentUser.canManageMedia ? `
+                                    <button type="button" onclick="deleteMediaPost('${item.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Hapus">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            };
+
+            document.getElementById('homeMediaGrid').innerHTML = mediaPostsData.slice(0, 3).map(x => cardHTML(x, false)).join('') || `<p class="col-span-full text-sm text-slate-500">Belum ada publikasi.</p>`;
+
+            const filtered = activeMediaFilter === "ALL"
+                ? mediaPostsData
+                : mediaPostsData.filter(x => x.kategori === activeMediaFilter);
+
+            document.getElementById('fullMediaGrid').innerHTML = filtered.map(x => cardHTML(x, true)).join('') || `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Belum ada konten pada kategori ini.</div>`;
+            lucide.createIcons();
+        }
+
+        function openAddMediaModal() {
+            document.getElementById('mediaModalTitle').textContent = "Upload Gambar & Video Publikasi";
+            document.getElementById('editMediaId').value = "";
+            document.getElementById('mJudul').value = "";
+            document.getElementById('mIsi').value = "";
+            document.getElementById('mFotoUrl').value = "";
+            document.getElementById('mVideoUrl').value = "";
+            document.getElementById('mFotoPreview').src = "https://placehold.co/180x110/0A2540/D4AF37?text=Preview+Gambar";
+            document.getElementById('mVideoStatus').textContent = "Belum ada video dipilih.";
+            document.getElementById('mVideoStatus').className = "text-[11px] font-semibold text-slate-600";
+            document.getElementById('mVideoPreviewBox').classList.add('hidden');
+            document.getElementById('mVideoPreviewPlayer').src = "";
+            document.getElementById('mediaModal').classList.remove('hidden');
+        }
+        function closeMediaModal() { document.getElementById('mediaModal').classList.add('hidden'); }
+
+        async function saveMediaPost(e) {
+            e.preventDefault();
+            const payload = {
+                id: document.getElementById('editMediaId').value || `MEDIA-${Date.now()}`,
+                kategori: document.getElementById('mKategori').value,
+                judul: document.getElementById('mJudul').value.trim(),
+                penulis: document.getElementById('mPenulis').value.trim(),
+                tanggal: new Date().toISOString().slice(0, 10),
+                gambar: document.getElementById('mFotoUrl').value.trim(),
+                videoUrl: document.getElementById('mVideoUrl').value.trim(),
+                isi: document.getElementById('mIsi').value.trim()
+            };
+
+            showLoading("Menyimpan publikasi ke database...");
+            try {
+                const res = await callBackend("saveMediaPostToSheet", { payload, roleKey: currentUser ? currentUser.roleKey : null });
+                mediaPostsData = (res && res.mediaPosts) ? res.mediaPosts : [payload, ...mediaPostsData];
+            } catch (err) {
+                mediaPostsData.unshift(payload);
+            }
+            hideLoading();
+            closeMediaModal();
+            refreshAllViews();
+            showToast("Publikasi berhasil disimpan!", "success");
+        }
+
+        async function deleteMediaPost(id) {
+            if (!confirm("Hapus publikasi ini?")) return;
+            showLoading("Menghapus publikasi...");
+            try {
+                const res = await callBackend("deleteMediaPostFromSheet", { postId: id, roleKey: currentUser ? currentUser.roleKey : null });
+                mediaPostsData = (res && res.mediaPosts) ? res.mediaPosts : mediaPostsData.filter(x => x.id !== id);
+            } catch (err) {
+                mediaPostsData = mediaPostsData.filter(x => x.id !== id);
+            }
+            hideLoading();
+            refreshAllViews();
+            showToast("Publikasi dihapus.", "info");
+        }
+
+        function openDetailMediaModal(id) {
+            const item = mediaPostsData.find(x => x.id === id);
+            if (!item) return;
+
+            document.getElementById('detailCatBadge').textContent = item.kategori;
+            document.getElementById('detailTitle').textContent = item.judul;
+            document.getElementById('detailAuthor').textContent = item.penulis;
+            document.getElementById('detailDate').textContent = item.tanggal;
+            document.getElementById('detailContent').textContent = item.isi;
+
+            let mediaHtml = "";
+            if (item.videoUrl && item.videoUrl.trim() !== "") {
+                if (item.videoUrl.includes("drive.google.com/file/d/")) {
+                    mediaHtml += `<div class="aspect-video w-full"><iframe src="${item.videoUrl}" class="w-full h-full" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+                } else {
+                    mediaHtml += `<video controls autoplay class="w-full max-h-96 mx-auto bg-black"><source src="${item.videoUrl}"></video>`;
+                }
+            }
+            if (item.gambar && item.gambar.trim() !== "") {
+                mediaHtml += `<img src="${item.gambar}" alt="${item.judul}" class="w-full max-h-96 object-cover">`;
+            }
+            document.getElementById('detailMediaContainer').innerHTML = mediaHtml;
+            document.getElementById('detailMediaModal').classList.remove('hidden');
+        }
+
+        function closeDetailMediaModal() {
+            document.getElementById('detailMediaContainer').innerHTML = "";
+            document.getElementById('detailMediaModal').classList.add('hidden');
+        }
+
+        // ==================== VISI-MISI & STRUKTUR (DENGAN FOTO) ====================
+        function getAvatarUrl(nama, foto) {
+            if (foto && foto.trim() !== "") return foto;
+            const inisial = (nama || "IP").substring(0, 2).toUpperCase();
+            return `https://placehold.co/120x120/0A2540/D4AF37?text=${encodeURIComponent(inisial)}`;
+        }
+
+        function renderOrgProfileViews() {
+            document.getElementById('displayOrgPeriode').textContent = orgProfileData.periode || "Periode 2025 - 2027";
+            document.getElementById('displayOrgVisi').textContent = orgProfileData.visi || "-";
+            document.getElementById('homeVisiPreview').textContent = `"${orgProfileData.visi || '-'}"`;
+
+            document.getElementById('displayOrgMisi').innerHTML = (orgProfileData.misi || []).map((m, i) => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full navy-bg text-[#D4AF37] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                    <span>${m}</span>
+                </li>
+            `).join('');
+
+            const sList = orgProfileData.struktur || [];
+            document.getElementById('homeBphPreview').innerHTML = sList.slice(0, 4).map(s => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                    <img src="${getAvatarUrl(s.nama, s.foto)}" class="w-11 h-11 rounded-xl object-cover border border-[#D4AF37]/50 shrink-0">
+                    <div class="overflow-hidden">
+                        <p class="text-[10px] font-bold uppercase text-amber-700 truncate">${s.jabatan}</p>
+                        <p class="text-xs font-extrabold text-slate-900 truncate">${s.nama}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('displayOrgStructure').innerHTML = sList.map((s, idx) => `
+                <div class="p-4 rounded-2xl border ${idx === 0 ? 'navy-bg text-white border-[#D4AF37]/40 shadow-md' : 'bg-slate-50 text-slate-800 border-slate-200'} flex items-center gap-3.5">
+                    <img src="${getAvatarUrl(s.nama, s.foto)}" class="w-14 h-14 rounded-2xl object-cover border-2 border-[#D4AF37] shrink-0">
+                    <div class="overflow-hidden">
+                        <p class="text-[10px] font-bold uppercase tracking-wider ${idx === 0 ? 'text-[#D4AF37]' : 'text-blue-800'} truncate">${s.jabatan}</p>
+                        <h5 class="font-heading font-bold text-sm truncate mt-0.5">${s.nama}</h5>
+                        <p class="text-[11px] ${idx === 0 ? 'text-slate-300' : 'text-slate-500'} truncate">${s.korwil || 'IPM-P Jayapura'}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openOrgModal() {
+            document.getElementById('orgPeriode').value = orgProfileData.periode || "";
+            document.getElementById('orgVisi').value = orgProfileData.visi || "";
+            document.getElementById('orgMisi').value = (orgProfileData.misi || []).join("\n");
+            const container = document.getElementById('structureFormList');
+            container.innerHTML = "";
+            (orgProfileData.struktur || []).forEach(item => addStructureRow(item.jabatan, item.nama, item.korwil, item.foto));
+            document.getElementById('orgProfileModal').classList.remove('hidden');
+        }
+        function closeOrgModal() { document.getElementById('orgProfileModal').classList.add('hidden'); }
+
+        function addStructureRow(jabatan = "", nama = "", korwil = "Pengurus Pusat", foto = "") {
+            const container = document.getElementById('structureFormList');
+            const row = document.createElement('div');
+            row.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-50 p-3 rounded-xl border border-slate-200 struct-row";
+            row.innerHTML = `
+                <div class="sm:col-span-2 flex items-center gap-2">
+                    <img src="${getAvatarUrl(nama, foto)}" class="w-10 h-10 rounded-full object-cover border border-[#D4AF37] struct-preview shrink-0">
+                    <label class="cursor-pointer text-[10px] font-bold text-[#0A2540] bg-slate-200 hover:bg-slate-300 px-2 py-1 rounded">
+                        Foto <input type="file" accept="image/*" class="hidden" onchange="handleStructPhotoUpload(this)">
+                    </label>
+                    <input type="hidden" class="struct-foto" value="${foto || ''}">
+                </div>
+                <input type="text" placeholder="Jabatan" value="${jabatan}" required class="sm:col-span-3 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold struct-jabatan">
+                <input type="text" placeholder="Nama" value="${nama}" required class="sm:col-span-3 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs struct-nama">
+                <input type="text" placeholder="Korwil/Unit" value="${korwil}" class="sm:col-span-3 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs struct-korwil">
+                <button type="button" onclick="this.parentElement.remove()" class="sm:col-span-1 text-rose-600 hover:bg-rose-100 p-1.5 rounded-lg flex justify-center"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            `;
+            container.appendChild(row);
+            lucide.createIcons();
+        }
+
+        async function saveOrgProfile(e) {
+            e.preventDefault();
+            const struktur = [];
+            document.querySelectorAll('.struct-row').forEach(r => {
+                struktur.push({
+                    jabatan: r.querySelector('.struct-jabatan').value.trim(),
+                    nama: r.querySelector('.struct-nama').value.trim(),
+                    korwil: r.querySelector('.struct-korwil').value.trim(),
+                    foto: r.querySelector('.struct-foto').value
+                });
+            });
+            const profileObj = {
+                periode: document.getElementById('orgPeriode').value.trim(),
+                visi: document.getElementById('orgVisi').value.trim(),
+                misi: document.getElementById('orgMisi').value.split("\n").map(s => s.trim()).filter(Boolean),
+                struktur
+            };
+            showLoading("Menyimpan Visi-Misi & Struktur...");
+            try { await callBackend("saveOrgProfileToSheet", { profileObj, roleKey: currentUser ? currentUser.roleKey : null }); } catch (err) {}
+            orgProfileData = profileObj;
+            hideLoading();
+            closeOrgModal();
+            refreshAllViews();
+            showToast("Visi-Misi & Foto Struktur diperbarui!", "success");
+        }
+
+        // ==================== ANGGOTA, ALUMNI, SENIOR & PENDIRI ====================
+        function renderMembersTable() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const fk = document.getElementById('filterKorwil').value;
+            const fc = document.getElementById('filterKategori').value;
+
+            const filtered = membersData.filter(m =>
+                (m.nama.toLowerCase().includes(q) || m.instansi.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)) &&
+                (fk === 'ALL' || m.korwil === fk) &&
+                (fc === 'ALL' || m.kategori === fc)
+            );
+
+            document.getElementById('membersTableBody').innerHTML = filtered.map(m => {
+                const canEdit = currentUser && (currentUser.canEditAll || (currentUser.korwil && currentUser.korwil === m.korwil));
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-3">
+                                <img src="${getAvatarUrl(m.nama, m.foto)}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
+                                <div>
+                                    <p class="font-bold text-slate-900">${m.nama}</p>
+                                    <p class="text-[11px] font-mono text-slate-500">${m.id}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200">${m.kategori}</span></td>
+                        <td class="py-3 px-4 text-xs font-semibold text-slate-700">${m.korwil}</td>
+                        <td class="py-3 px-4"><p class="text-xs font-semibold text-slate-800">${m.instansi}</p><p class="text-[11px] text-slate-500">${m.jurusan}</p></td>
+                        <td class="py-3 px-4 text-xs font-bold">${m.angkatan}</td>
+                        <td class="py-3 px-4 text-right">
+                            <div class="inline-flex gap-1">
+                                <button onclick="openKtaModal('${m.id}')" class="p-2 rounded-lg bg-slate-100 hover:bg-[#0A2540] hover:text-white text-slate-700" title="KTA"><i data-lucide="qr-code" class="w-4 h-4"></i></button>
+                                ${canEdit ? `<button onclick="openEditMemberModal('${m.id}')" class="p-2 rounded-lg bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700"><i data-lucide="edit-3" class="w-4 h-4"></i></button>` : ''}
+                                ${currentUser && currentUser.canEditAll ? `<button onclick="deleteMember('${m.id}')" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-sm">Tidak ada data ditemukan.</td></tr>`;
+            lucide.createIcons();
+        }
+
+        function renderPendiriCards() {
+            const list = membersData.filter(m => m.kategori === 'Pendiri');
+            document.getElementById('pendiriGrid').innerHTML = list.map(m => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <img src="${getAvatarUrl(m.nama, m.foto)}" class="w-16 h-16 rounded-2xl object-cover border-2 border-[#D4AF37] shrink-0">
+                    <div>
+                        <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold uppercase">Pendiri • ${m.angkatan}</span>
+                        <h4 class="font-heading font-bold text-base text-slate-900 mt-1">${m.nama}</h4>
+                        <p class="text-xs text-slate-600">${m.jenjang} — ${m.instansi}</p>
+                    </div>
+                </div>
+            `).join('') || `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Belum ada data Pendiri yang diinput.</div>`;
+        }
+
+        function openAddMemberModal() {
+            document.getElementById('memberModalTitle').textContent = "Input Data & Foto Profil";
+            document.getElementById('editMemberId').value = "";
+            document.getElementById('memberForm').reset();
+            document.getElementById('fFotoBase64').value = "";
+            document.getElementById('fFotoPreview').src = "https://placehold.co/100x100/0A2540/D4AF37?text=FOTO";
+            const kSel = document.getElementById('fKorwil');
+            if (currentUser && currentUser.korwil && currentUser.korwil !== 'ALL') {
+                kSel.value = currentUser.korwil;
+                kSel.disabled = true;
+                document.getElementById('korwilLockNote').classList.remove('hidden');
+            } else {
+                kSel.disabled = false;
+                document.getElementById('korwilLockNote').classList.add('hidden');
+            }
+            document.getElementById('memberModal').classList.remove('hidden');
+        }
+        function closeMemberModal() { document.getElementById('memberModal').classList.add('hidden'); }
+
+        function openEditMemberModal(id) {
+            const m = membersData.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('memberModalTitle').textContent = `Edit: ${m.nama}`;
+            document.getElementById('editMemberId').value = m.id;
+            document.getElementById('fNama').value = m.nama;
+            document.getElementById('fKategori').value = m.kategori;
+            document.getElementById('fKorwil').value = m.korwil;
+            document.getElementById('fJenjang').value = m.jenjang;
+            document.getElementById('fInstansi').value = m.instansi;
+            document.getElementById('fJurusan').value = m.jurusan;
+            document.getElementById('fAngkatan').value = m.angkatan;
+            document.getElementById('fWa').value = m.wa || "";
+            document.getElementById('fAlamat').value = m.alamat || "";
+            document.getElementById('fFotoBase64').value = m.foto || "";
+            document.getElementById('fFotoPreview').src = getAvatarUrl(m.nama, m.foto);
+            document.getElementById('memberModal').classList.remove('hidden');
+        }
+
+        async function saveMember(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editMemberId').value;
+            const payload = {
+                id: editId || `IPMP-${new Date().getFullYear()}-${String(Math.floor(100 + Math.random() * 900))}`,
+                nama: document.getElementById('fNama').value.trim(),
+                kategori: document.getElementById('fKategori').value,
+                korwil: document.getElementById('fKorwil').value,
+                jenjang: document.getElementById('fJenjang').value.trim(),
+                instansi: document.getElementById('fInstansi').value.trim(),
+                jurusan: document.getElementById('fJurusan').value.trim(),
+                angkatan: parseInt(document.getElementById('fAngkatan').value, 10),
+                wa: document.getElementById('fWa').value.trim(),
+                alamat: document.getElementById('fAlamat').value.trim(),
+                foto: document.getElementById('fFotoBase64').value
+            };
+            showLoading("Menyimpan data & foto profil...");
+            try {
+                const res = await callBackend("saveMemberToSheet", { payload, roleKey: currentUser.roleKey });
+                membersData = (res && res.members) ? res.members : [payload, ...membersData.filter(x => x.id !== payload.id)];
+            } catch (err) {
+                membersData = [payload, ...membersData.filter(x => x.id !== payload.id)];
+            }
+            hideLoading();
+            closeMemberModal();
+            refreshAllViews();
+            showToast("Data & foto profil berhasil disimpan!", "success");
+        }
+
+        async function deleteMember(id) {
+            if (!confirm("Hapus data anggota ini?")) return;
+            showLoading("Menghapus data...");
+            try {
+                const res = await callBackend("deleteMemberFromSheet", { memberId: id, roleKey: currentUser.roleKey });
+                membersData = (res && res.members) ? res.members : membersData.filter(m => m.id !== id);
+            } catch (err) {
+                membersData = membersData.filter(m => m.id !== id);
+            }
+            hideLoading();
+            refreshAllViews();
+            showToast("Data berhasil dihapus.", "info");
+        }
+
+        // ==================== KTA DIGITAL ====================
+        function openKtaModal(id) {
+            const m = membersData.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('ktaFoto').src = getAvatarUrl(m.nama, m.foto);
+            document.getElementById('ktaNama').textContent = m.nama;
+            document.getElementById('ktaId').textContent = m.id;
+            document.getElementById('ktaKategori').textContent = m.kategori;
+            document.getElementById('ktaKorwil').textContent = m.korwil;
+            document.getElementById('ktaInstansi').textContent = m.instansi;
+            document.getElementById('ktaAngkatan').textContent = m.angkatan;
+            const qr = document.getElementById('qrcodeContainer');
+            qr.innerHTML = "";
+            new QRCode(qr, { text: `SIP-IPMP|${m.id}|${m.nama}`, width: 58, height: 58, colorDark: "#0A2540", colorLight: "#ffffff" });
+            document.getElementById('ktaModal').classList.remove('hidden');
+        }
+        function closeKtaModal() { document.getElementById('ktaModal').classList.add('hidden'); }
+
+        // ==================== STATISTIK & CHART ====================
+        function updateStats() {
+            const aktif = membersData.filter(m => m.kategori === 'Anggota Aktif').length;
+            const alumni = membersData.filter(m => m.kategori === 'Alumni').length;
+            const senior = membersData.filter(m => m.kategori === 'Senior / Intelektual').length;
+            const pendiri = membersData.filter(m => m.kategori === 'Pendiri').length;
+            document.getElementById('heroStatAktif').textContent = aktif;
+            document.getElementById('heroStatAlumni').textContent = alumni + senior;
+            document.getElementById('statAktif').textContent = aktif;
+            document.getElementById('statAlumni').textContent = alumni;
+            document.getElementById('statSenior').textContent = senior;
+            document.getElementById('statPendiri').textContent = pendiri;
+        }
+
+        function renderKorwilSummaryList() {
+            const korwils = ["Korwil 1: Abe - Kotaraja", "Korwil 2: Expo - Waena", "Korwil 3: Entrop", "Korwil 4: Sentani"];
+            document.getElementById('korwilSummaryList').innerHTML = korwils.map(k => {
+                const count = membersData.filter(m => m.korwil === k).length;
+                return `<div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <span class="font-semibold text-slate-700">${k}</span>
+                    <span class="px-2 py-0.5 rounded-lg navy-bg text-[#D4AF37] font-bold">${count}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function renderKorwilChart() {
+            const ctx = document.getElementById('korwilChart').getContext('2d');
+            const names = ["Korwil 1: Abe - Kotaraja", "Korwil 2: Expo - Waena", "Korwil 3: Entrop", "Korwil 4: Sentani"];
+            const aktif = names.map(n => membersData.filter(m => m.korwil === n && m.kategori === 'Anggota Aktif').length);
+            const alumni = names.map(n => membersData.filter(m => m.korwil === n && m.kategori === 'Alumni').length);
+            if (korwilChartInstance) korwilChartInstance.destroy();
+            korwilChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Korwil 1', 'Korwil 2', 'Korwil 3', 'Korwil 4'],
+                    datasets: [
+                        { label: 'Aktif', data: aktif, backgroundColor: '#0A2540', borderRadius: 6 },
+                        { label: 'Alumni', data: alumni, backgroundColor: '#D4AF37', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+        }
+
+        function exportToCSV() {
+            const headers = ["ID", "Nama", "Kategori", "Korwil", "Jenjang", "Instansi", "Jurusan", "Tahun", "WA", "Alamat"];
+            const rows = membersData.map(m => [m.id, `"${m.nama}"`, `"${m.kategori}"`, `"${m.korwil}"`, `"${m.jenjang}"`, `"${m.instansi}"`, `"${m.jurusan}"`, m.angkatan, `"${m.wa||''}"`, `"${m.alamat||''}"`]);
+            const link = document.createElement("a");
+            link.href = encodeURI("data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n"));
+            link.download = `SIP-IPMP_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+        }
+
+        function showLoading(t) { document.getElementById('loadingText').textContent = t; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+        function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+        function showToast(msg, type = 'info') {
+            const bg = type === 'success' ? 'bg-emerald-700' : type === 'error' ? 'bg-rose-700' : 'navy-bg';
+            const el = document.createElement('div');
+            el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold fade-in pointer-events-auto`;
+            el.textContent = msg;
+            document.getElementById('toastContainer').appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
