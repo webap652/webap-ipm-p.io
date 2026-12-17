@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://webap652.github.io/webap-ipm-p.io/sitemap.xml
