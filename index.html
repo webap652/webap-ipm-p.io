@@ -1,56 +1,70 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPM-P Jayapura | Portal Resmi & SIP-IPMP</title>
 
-    <!-- SEO Dasar & Indeksasi Pencarian Google -->
-    <meta name="description" content="Portal Resmi dan Sistem Informasi Pendataan Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura. Informasi kegiatan, organisasi, berita, dan layanan kader.">
-    <meta name="keywords" content="IPM-P Jayapura, Ikatan Pelajar Mahasiswa Pirime, SIP-IPMP, Mahasiswa Pirime Jayapura, Papua Pegunungan, Lanny Jaya">
+    <title>IPM-P Kota Studi Jayapura | Portal Resmi & SIP-IPMP</title>
+
+    <!-- SEO GOOGLE -->
+    <meta name="description" content="Portal resmi Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura. Temukan informasi organisasi, berita, kegiatan, program kerja, dan layanan anggota IPM-P.">
+
+    <meta name="keywords" content="IPM-P, IPM-P Jayapura, Ikatan Pelajar Mahasiswa Pirime, SIP-IPMP, Mahasiswa Pirime Jayapura, Papua Pegunungan, Lanny Jaya">
+
     <meta name="author" content="IPM-P Kota Studi Jayapura">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://imp-p-ksj.web.app/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
 
-    <!-- Icon Web App / Favicon Menggunakan Logo -->
+    <!-- ALAMAT UTAMA WEBSITE -->
+    <link rel="canonical" href="https://webap652.github.io/webap-ipm-p.io/">
+
+    <!-- FAVICON DAN LOGO -->
     <link rel="icon" type="image/png" href="https://imp-p-ksj.web.app/images/logo.png">
     <link rel="shortcut icon" type="image/png" href="https://imp-p-ksj.web.app/images/logo.png">
     <link rel="apple-touch-icon" href="https://imp-p-ksj.web.app/images/logo.png">
+
     <meta name="theme-color" content="#0A2540">
 
-    <!-- Open Graph (Preview Gambar & Judul di Google, WhatsApp, Facebook) -->
+    <!-- OPEN GRAPH: WHATSAPP DAN FACEBOOK -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://imp-p-ksj.web.app/">
-    <meta property="og:title" content="IPM-P Jayapura | Portal Resmi & SIP-IPMP">
-    <meta property="og:description" content="Portal Resmi dan Sistem Informasi Pendataan Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura.">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:url" content="https://webap652.github.io/webap-ipm-p.io/">
+    <meta property="og:title" content="IPM-P Kota Studi Jayapura | Portal Resmi">
+    <meta property="og:description" content="Portal resmi Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura. Informasi organisasi, berita, kegiatan, dan pelayanan anggota.">
     <meta property="og:image" content="https://imp-p-ksj.web.app/images/logo.png">
-    <meta property="og:image:alt" content="Logo Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura">
+    <meta property="og:image:alt" content="Logo IPM-P Kota Studi Jayapura">
     <meta property="og:site_name" content="IPM-P Kota Studi Jayapura">
 
-    <!-- Twitter Card -->
+    <!-- TWITTER CARD -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="IPM-P Jayapura | Portal Resmi & SIP-IPMP">
-    <meta name="twitter:description" content="Portal Resmi dan Sistem Informasi Pendataan Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura.">
+    <meta name="twitter:title" content="IPM-P Kota Studi Jayapura | Portal Resmi">
+    <meta name="twitter:description" content="Informasi resmi organisasi, berita, kegiatan, dan pelayanan anggota IPM-P Kota Studi Jayapura.">
     <meta name="twitter:image" content="https://imp-p-ksj.web.app/images/logo.png">
 
-    <!-- Structured Data (Membantu Google Mengenali Organisasi & Logo) -->
+    <!-- IDENTITAS ORGANISASI UNTUK GOOGLE -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Ikatan Pelajar Mahasiswa Pirime (IPM-P) Kota Studi Jayapura",
       "alternateName": "IPM-P Jayapura",
-      "url": "https://imp-p-ksj.web.app/",
-      "logo": "https://imp-p-ksj.web.app/images/logo.png"
+      "url": "https://webap652.github.io/webap-ipm-p.io/",
+      "logo": "https://imp-p-ksj.web.app/images/logo.png",
+      "description": "Organisasi Ikatan Pelajar Mahasiswa Pirime Kota Studi Jayapura."
     }
     </script>
 
+    <!-- LIBRARY LAMA: TETAP DIPERTAHANKAN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+    <!-- CSS LAMA: TIDAK DIUBAH -->
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
         h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -64,6 +78,7 @@
         .gold-bg { background-color: #D4AF37; }
         .kta-gradient { background: linear-gradient(135deg, #0F172A 0%, #0A2540 55%, #1e3a8a 100%); }
         .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
         @media print {
             body * { visibility: hidden; }
             #ktaPrintableArea, #ktaPrintableArea * { visibility: visible; }
@@ -71,6 +86,7 @@
         }
     </style>
 </head>
+
 <body class="text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-900">
 
     <!-- ==================== LOADING OVERLAY ==================== -->
